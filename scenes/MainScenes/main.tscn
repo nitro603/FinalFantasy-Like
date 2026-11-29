@@ -72,7 +72,7 @@ grow_horizontal = 2
 grow_vertical = 0
 size_flags_stretch_ratio = 2.0
 
-[node name="Menu" parent="CanvasLayer/Battle/Options" unique_id=1392984275 instance=ExtResource("3_aeua8")]
+[node name="Menu" parent="CanvasLayer/Battle/Options" unique_id=1392984275 node_paths=PackedStringArray("Container") instance=ExtResource("3_aeua8")]
 layout_mode = 0
 anchors_preset = 0
 anchor_left = 0.0
@@ -86,6 +86,7 @@ offset_bottom = 51.0
 grow_horizontal = 1
 grow_vertical = 1
 mouse_filter = 2
+Container = NodePath("..")
 
 [node name="Team" type="Control" parent="CanvasLayer/Battle" unique_id=663770974]
 anchors_preset = 0
@@ -94,7 +95,7 @@ offset_top = 9.0
 offset_right = 330.0
 offset_bottom = 123.0
 
-[node name="PanelContainer" parent="CanvasLayer/Battle/Team" unique_id=571243705 instance=ExtResource("4_b5l66")]
+[node name="Pedrolino" parent="CanvasLayer/Battle/Team" unique_id=571243705 instance=ExtResource("4_b5l66")]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.3312102
@@ -110,7 +111,7 @@ grow_vertical = 1
 Data = ExtResource("5_8cfr8")
 metadata/_edit_use_anchors_ = true
 
-[node name="PanelContainer2" parent="CanvasLayer/Battle/Team" unique_id=1376720538 instance=ExtResource("4_b5l66")]
+[node name="Reina" parent="CanvasLayer/Battle/Team" unique_id=1376720538 instance=ExtResource("4_b5l66")]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.2356688
@@ -126,7 +127,7 @@ grow_vertical = 1
 Data = ExtResource("6_u3ke2")
 metadata/_edit_use_anchors_ = true
 
-[node name="PanelContainer3" parent="CanvasLayer/Battle/Team" unique_id=617812516 instance=ExtResource("4_b5l66")]
+[node name="Whiskers" parent="CanvasLayer/Battle/Team" unique_id=617812516 instance=ExtResource("4_b5l66")]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.07643312
@@ -211,5 +212,6 @@ UIManager = NodePath("../BattleUI")
 Menu = NodePath("../Battle/Options/Menu")
 
 [node name="GameOver_Overlay" parent="CanvasLayer" unique_id=672483883 node_paths=PackedStringArray("BattleManager", "BattleUI") instance=ExtResource("12_2l1sw")]
+visible = false
 BattleManager = NodePath("../Battle")
 BattleUI = NodePath("../BattleUI")

@@ -30,6 +30,7 @@ public partial class GameController : Node {
 		CurrentPos = 0;
 
 		StartTurn();
+		StartThinking();
 	}
 
 	public void StartTurn() { 
@@ -38,34 +39,52 @@ public partial class GameController : Node {
 			GetLivingMembers();
 
 			CurrentTeamMember = LivingTeam[CurrentPos];
-
 			if (action == 0) {
 				UIManager.TargetSelectionMode();
 				targeting = true;
 			}
 			
+			CurrentTeamMember.Decision = new BattleAction(CurrentAction);
+			CurrentTeamMember.SetThinking(false);
+
 			EmitSignal(SignalName.DecisionByPlayer, CurrentPos, action);
-			
 			if (!targeting) {
-				CurrentPos++;
-				if (CurrentPos == LivingTeam.Count) { 
-					BattleManager.StartBattle();
-					CurrentPos = 0; 
-				}
+				AdvanceToNextCharacter();
 			}
-			
 		};
 		UIManager.EnemiesSelected += targets => {
 			GetLivingMembers();
+
 			CurrentTeamMember.Decision = new BattleAction(CurrentAction, targets.ToList());
-			CurrentPos++;
-			if (CurrentPos == LivingTeam.Count) { 
-				BattleManager.StartBattle();
-				CurrentPos = 0; 
-			}
-			Debug.Print(CurrentPos.ToString());
+			CurrentTeamMember.SetThinking(false);
+
+			AdvanceToNextCharacter();
 			targeting = false;
 		};
+	}
+	
+	private void StartThinking() {
+		GetLivingMembers();
+
+		if (CurrentPos >= LivingTeam.Count)
+			CurrentPos = LivingTeam.Count - 1;
+
+		LivingTeam[CurrentPos].SetThinking(true);
+	}
+	
+	private void AdvanceToNextCharacter() {
+		GetLivingMembers();
+
+		CurrentPos++;
+
+		if (CurrentPos >= LivingTeam.Count) {
+			Menu.Close();
+			BattleManager.StartBattle();
+			CurrentPos = 0;
+			return;
+		}
+
+		StartThinking();
 	}
 
 	public void GetLivingMembers() {

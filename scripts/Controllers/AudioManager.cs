@@ -5,7 +5,7 @@ public partial class AudioManager : Node
 	[Export] public AudioStream TitleMusic { get; set; }
 	[Export] public AudioStream BattleMusic { get; set; }
 	[Export] public AudioStream HitSound { get; set; }
-	[Export] public AudioStream StartSound { get; set; }
+	[Export] public AudioStream SlashSound { get; set; }
 	[Export] public AudioStream DefendSound { get; set; }
 
 	// Use "Music" and "SFX" after adding those buses in Godot's Audio panel.
@@ -43,7 +43,7 @@ public partial class AudioManager : Node
 	public void PlayBattleMusic() => PlayMusic(BattleMusic);
 
 	public void PlayHit() => PlaySfx(HitSound);
-	public void PlayStart() => PlaySfx(StartSound);
+	public void PlaySlash() => PlaySfx(SlashSound);
 	public void PlayDefend() => PlaySfx(DefendSound);
 
 	private void PlayMusic(AudioStream stream)

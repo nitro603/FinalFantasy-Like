@@ -1,6 +1,6 @@
 using Godot;
 using System.Collections.Generic;
-using System.Diagnostics;
+using System.Threading.Tasks;
 using System.Linq;
 
 public partial class BattleManager : Node {
@@ -10,6 +10,7 @@ public partial class BattleManager : Node {
 	private TurnQueue Queue;
 	private List<Combatant> Team;
 	private List<Combatant> Enemies;
+	private bool _battleRunning;
 	private bool _battleEnded;
 
 	public override void _Ready() {
@@ -25,14 +26,31 @@ public partial class BattleManager : Node {
 		Queue = new TurnQueue(combatants);
 	}
 	
-	public void StartBattle() {
+	public async void StartBattle() {
+		if (_battleRunning || _battleEnded)
+			return;
+
+		_battleRunning = true;
+		try {
+			await RunBattleAsync();
+		}
+		finally {
+			_battleRunning = false;
+		}
+	}
+	
+	private async Task RunBattleAsync() {
 		if (FinishBattleIfOver())
 			return;
 
 		MakeEnemyDecisions();
-
-		foreach (var character in Queue.CurrentTurnOrder.ToList())
-		{
+		foreach (var character in Queue.CurrentTurnOrder.ToList()) {
+			GD.Print(
+				$"Turn entry: {character.GetPath()}, " +
+				$"combatant={character.Data.Name}, " +
+				$"decision={(character.Decision == null ? "null" : character.Decision.Action.ToString())}"
+			);
+			
 			if (FinishBattleIfOver())
 				return;
 
@@ -43,9 +61,8 @@ public partial class BattleManager : Node {
 			if (targets.Count == 0)
 				continue;
 
-			BasicAttack(character, targets);
+			await BasicAttackAsync(character, targets);
 
-			// A final attack can end the battle immediately.
 			if (FinishBattleIfOver())
 				return;
 		}
@@ -98,22 +115,23 @@ public partial class BattleManager : Node {
 	}
 	
 	// Hits every target in the list. Returns true if at least one of them was defeated.
-	public void BasicAttack(Combatant attacker, List<Combatant> targets) {
-	   foreach (var target in targets) {
-		  // Skip anything invalid, including a target killed earlier in this same attack.
-		  if (target == null || target.Dead)
-			 continue;
+	private async Task BasicAttackAsync(Combatant attacker, List<Combatant> targets) {
+		await attacker.PlayOneShotAsync("Attack");
 
-		  CalculationResult result = DamageCalculator.basicAttack(attacker.Data.AttackDmg, target.Data.Defense);
-		  GD.Print($"Combatant ({attacker.Data.Name}) attacks {target.Data.Name} for {result.Damage} Attack Points");
-	
-		  target.TakeDamage(result.Damage);
-		  Audio.PlayHit();
+		foreach (var target in targets) {
+			if (target == null || target.Dead)
+				continue;
 
-		  if (target.Dead) {
-			 GD.Print($"{target.Data.Name} was defeated");
-		  }
-	   }
+			CalculationResult result = DamageCalculator.basicAttack(
+				attacker.Data.AttackDmg,
+				target.Data.Defense
+			);
+
+			target.TakeDamage(result.Damage);
+			Audio.PlayHit();
+
+			await target.PlayOneShotAsync("Hit");
+		}
 	}
 
 	public List<Combatant> GetTeam() {
