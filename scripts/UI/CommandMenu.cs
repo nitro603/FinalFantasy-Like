@@ -39,6 +39,12 @@ public partial class CommandMenu : Control
 
 	public void Close() {
 		Container.Hide();
+		ConfirmButton.Hide();
+		BackButton.Hide();
+		AttackButton.Hide();  
+		AbilityButton.Hide(); 
+		DefendButton.Hide(); 
+		NurtureButton.Hide();
 	}
 	
 	public void Open() {

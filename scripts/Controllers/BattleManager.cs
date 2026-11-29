@@ -1,11 +1,13 @@
 using Godot;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Threading.Tasks;
 using System.Linq;
 
 public partial class BattleManager : Node {
 	[Signal] public delegate void BattleEndedEventHandler(bool teamDefeated);
 
+	[Export] public ScrollingBackground Scroll;
 	private AudioManager Audio;
 	private TurnQueue Queue;
 	private List<Combatant> Team;
@@ -45,11 +47,6 @@ public partial class BattleManager : Node {
 
 		MakeEnemyDecisions();
 		foreach (var character in Queue.CurrentTurnOrder.ToList()) {
-			GD.Print(
-				$"Turn entry: {character.GetPath()}, " +
-				$"combatant={character.Data.Name}, " +
-				$"decision={(character.Decision == null ? "null" : character.Decision.Action.ToString())}"
-			);
 			
 			if (FinishBattleIfOver())
 				return;
@@ -64,6 +61,7 @@ public partial class BattleManager : Node {
 			await BasicAttackAsync(character, targets);
 
 			if (FinishBattleIfOver())
+			//	Scroll.AdvanceOneSection();
 				return;
 		}
 
@@ -83,6 +81,7 @@ public partial class BattleManager : Node {
 
 		_battleEnded = true;
 		EmitSignal(SignalName.BattleEnded, teamDefeated);
+		
 		return true;
 	}
 	
@@ -129,6 +128,10 @@ public partial class BattleManager : Node {
 
 			target.TakeDamage(result.Damage);
 			Audio.PlayHit();
+			foreach (var member in targets) {
+				Debug.Print( "(" + attacker.Data.Name + ") attacks (" + member.Data.Name + ") with " + result.Damage + " attack points");
+			}
+			
 
 			await target.PlayOneShotAsync("Hit");
 		}

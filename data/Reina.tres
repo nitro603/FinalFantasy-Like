@@ -7,6 +7,6 @@
 script = ExtResource("1_0vhd0")
 Name = "Reina"
 Sprite = ExtResource("1_yjeuk")
-AttackDmg = 15
+AttackDmg = 70
 Agility = 40
 metadata/_custom_type_script = "uid://r1mm0exotre4"

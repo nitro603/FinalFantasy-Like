@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://drfetdn81tuay"]
 
 [ext_resource type="Script" uid="uid://cu5qp745v7rla" path="res://scripts/Controllers/BattleManager.cs" id="1_5lga8"]
+[ext_resource type="Texture2D" uid="uid://ckfhfptabhs4f" path="res://art/UI/BackGround/Background_example.png" id="1_aeua8"]
+[ext_resource type="Theme" uid="uid://d1spdp4rcrfa6" path="res://default_theme.tres" id="1_b5l66"]
 [ext_resource type="PackedScene" uid="uid://dco2eyergd508" path="res://scenes/props/window_default.tscn" id="2_4qpwf"]
+[ext_resource type="Script" uid="uid://csqhrstxde468" path="res://scripts/UI/ScrollingBackground.cs" id="2_b5l66"]
 [ext_resource type="PackedScene" uid="uid://c6sk481a4j4v" path="res://scenes/props/Menu.tscn" id="3_aeua8"]
 [ext_resource type="PackedScene" uid="uid://dwrd2tqvlmnl1" path="res://scenes/props/TeamContainer.tscn" id="4_b5l66"]
 [ext_resource type="Resource" uid="uid://cxtff6xyhjuxc" path="res://data/Pedrolino.tres" id="5_8cfr8"]
+[ext_resource type="Script" uid="uid://clr406y5pgbsj" path="res://scripts/UI/CommandMenu.cs" id="6_8cfr8"]
 [ext_resource type="Resource" uid="uid://d3kjmc6wbt5u3" path="res://data/Reina.tres" id="6_u3ke2"]
 [ext_resource type="Resource" uid="uid://dg2kvxdypapyj" path="res://data/Whiskers.tres" id="7_dk2hc"]
 [ext_resource type="PackedScene" uid="uid://cpwsq3gn3ksxg" path="res://scenes/props/EnemyContainer.tscn" id="8_qdoty"]
@@ -18,16 +22,22 @@
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=373789733]
 layer = 0
 
-[node name="Background" type="ColorRect" parent="CanvasLayer" unique_id=812856029]
-anchors_preset = 15
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=2043376704]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
 anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
+anchor_bottom = 0.5
+offset_left = -1920.0
+offset_top = -90.0
+offset_bottom = 90.0
+grow_horizontal = 0
 grow_vertical = 2
-mouse_filter = 2
-color = Color(0.0147748655, 0.22719407, 0.37185988, 1)
+theme = ExtResource("1_b5l66")
+texture = ExtResource("1_aeua8")
+script = ExtResource("2_b5l66")
 
-[node name="Battle" type="Control" parent="CanvasLayer" unique_id=1899893825]
+[node name="Battle" type="Control" parent="CanvasLayer" unique_id=1899893825 node_paths=PackedStringArray("Scroll")]
 texture_filter = 1
 custom_minimum_size = Vector2(320, 180)
 layout_mode = 3
@@ -38,6 +48,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_5lga8")
+Scroll = NodePath("../TextureRect")
 
 [node name="Bottom" type="BoxContainer" parent="CanvasLayer/Battle" unique_id=2127217993]
 custom_minimum_size = Vector2(200, 48)
@@ -58,35 +69,50 @@ layout_mode = 2
 layout_mode = 2
 size_flags_stretch_ratio = 2.0
 
-[node name="Options" parent="CanvasLayer/Battle" unique_id=663590252 instance=ExtResource("2_4qpwf")]
+[node name="Menu" type="Control" parent="CanvasLayer/Battle" unique_id=429525748 node_paths=PackedStringArray("Container", "AttackButton", "AbilityButton", "DefendButton", "NurtureButton", "ConfirmButton", "BackButton")]
+anchors_preset = 0
+offset_left = 45.0
+offset_top = 132.0
+offset_right = 85.0
+offset_bottom = 172.0
+script = ExtResource("6_8cfr8")
+Container = NodePath("Options")
+AttackButton = NodePath("Options/Menu/AttackButton")
+AbilityButton = NodePath("Options/Menu/AbilityButton")
+DefendButton = NodePath("Options/Menu/DefendButton")
+NurtureButton = NodePath("Options/Menu/NurtureButton")
+ConfirmButton = NodePath("Options/Menu/ConfirmButton")
+BackButton = NodePath("Options/Menu/BackButton")
+
+[node name="Options" parent="CanvasLayer/Battle/Menu" unique_id=663590252 instance=ExtResource("2_4qpwf")]
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 45.0
-offset_top = -48.0
-offset_right = -215.0
+offset_left = 12.0
+offset_top = -40.0
+offset_right = 20.0
+offset_bottom = 8.0
 grow_horizontal = 2
 grow_vertical = 0
 size_flags_stretch_ratio = 2.0
 
-[node name="Menu" parent="CanvasLayer/Battle/Options" unique_id=1392984275 node_paths=PackedStringArray("Container") instance=ExtResource("3_aeua8")]
+[node name="Menu" parent="CanvasLayer/Battle/Menu/Options" unique_id=1392984275 instance=ExtResource("3_aeua8")]
 layout_mode = 0
 anchors_preset = 0
 anchor_left = 0.0
 anchor_top = 0.0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_left = 5.0
+offset_left = 1.0
 offset_top = 3.0
-offset_right = 53.0
+offset_right = 49.0
 offset_bottom = 51.0
 grow_horizontal = 1
 grow_vertical = 1
 mouse_filter = 2
-Container = NodePath("..")
 
 [node name="Team" type="Control" parent="CanvasLayer/Battle" unique_id=663770974]
 anchors_preset = 0
@@ -198,7 +224,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("10_n3tub")
 BattleManager = NodePath("../Battle")
-Menu = NodePath("../Battle/Options/Menu")
+Menu = NodePath("../Battle/Menu")
 Controller = NodePath("../GameController")
 
 [node name="GameController" type="Control" parent="CanvasLayer" unique_id=1112182627 node_paths=PackedStringArray("BattleManager", "UIManager", "Menu")]
@@ -209,9 +235,11 @@ offset_bottom = 40.0
 script = ExtResource("11_d1my0")
 BattleManager = NodePath("../Battle")
 UIManager = NodePath("../BattleUI")
-Menu = NodePath("../Battle/Options/Menu")
+Menu = NodePath("../Battle/Menu")
 
 [node name="GameOver_Overlay" parent="CanvasLayer" unique_id=672483883 node_paths=PackedStringArray("BattleManager", "BattleUI") instance=ExtResource("12_2l1sw")]
 visible = false
 BattleManager = NodePath("../Battle")
 BattleUI = NodePath("../BattleUI")
+
+[editable path="CanvasLayer/Battle/Menu/Options/Menu"]

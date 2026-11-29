@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://c6sk481a4j4v"]
 
-[ext_resource type="Script" uid="uid://clr406y5pgbsj" path="res://scripts/UI/CommandMenu.cs" id="1_5yleq"]
 [ext_resource type="PackedScene" uid="uid://cc5fqxtp6krjp" path="res://scenes/props/gameButtons.tscn" id="1_uubjt"]
 
-[node name="VBoxContainer" type="VBoxContainer" unique_id=1392984275 node_paths=PackedStringArray("AttackButton", "AbilityButton", "DefendButton", "NurtureButton", "ConfirmButton", "BackButton")]
+[node name="VBoxContainer" type="VBoxContainer" unique_id=1392984275]
 custom_minimum_size = Vector2(48, 48)
 anchors_preset = 8
 anchor_left = 0.5
@@ -16,13 +15,6 @@ offset_right = 24.0
 offset_bottom = 24.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_5yleq")
-AttackButton = NodePath("AttackButton")
-AbilityButton = NodePath("AbilityButton")
-DefendButton = NodePath("DefendButton")
-NurtureButton = NodePath("NurtureButton")
-ConfirmButton = NodePath("ConfirmButton")
-BackButton = NodePath("BackButton")
 
 [node name="AttackButton" parent="." unique_id=912075206 instance=ExtResource("1_uubjt")]
 layout_mode = 2

@@ -38,17 +38,17 @@ public partial class Combatant : Node {
 	}
 	
 	public async Task PlayOneShotAsync(StringName stateName) {
-		GD.Print($"{Name}: requested animation state {stateName}");
 		if (_playback == null || _animationPlayer == null)
 			return;
 
 		// This must match a state name in the AnimationTree state machine,
 		// such as "Attack" or "Hit".
 		_playback.Travel(stateName);
+		
 
 		// The animation assigned to that state should be non-looping.
 		await ToSignal(
-			_animationPlayer,
+			_animationTree,
 			AnimationMixer.SignalName.AnimationFinished
 		);
 
