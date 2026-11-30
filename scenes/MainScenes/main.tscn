@@ -16,13 +16,16 @@
 [ext_resource type="Script" uid="uid://oalsyulhfbf8" path="res://scripts/Controllers/UIManager.cs" id="10_n3tub"]
 [ext_resource type="Script" uid="uid://c6u2c2osoahnt" path="res://scripts/Controllers/GameController.cs" id="11_d1my0"]
 [ext_resource type="PackedScene" uid="uid://s0v7y0h31n8t" path="res://scenes/MainScenes/game_over_overlay.tscn" id="12_2l1sw"]
+[ext_resource type="Script" uid="uid://bubcm8n3vq6eu" path="res://scripts/Controllers/ChaseSequence.cs" id="17_qdoty"]
+[ext_resource type="PackedScene" uid="uid://cbkapiqvuy4wv" path="res://scenes/props/ThiefActor.tscn" id="18_tx2yq"]
+[ext_resource type="Script" uid="uid://dwf0mesught81" path="res://scripts/UI/DialogueBox.cs" id="19_n3tub"]
 
 [node name="Node2D" type="Node2D" unique_id=47224301]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=373789733]
 layer = 0
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=2043376704]
+[node name="Background" type="TextureRect" parent="CanvasLayer" unique_id=2043376704]
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
@@ -37,7 +40,7 @@ theme = ExtResource("1_b5l66")
 texture = ExtResource("1_aeua8")
 script = ExtResource("2_b5l66")
 
-[node name="Battle" type="Control" parent="CanvasLayer" unique_id=1899893825 node_paths=PackedStringArray("Scroll")]
+[node name="Battle" type="Control" parent="CanvasLayer" unique_id=1899893825]
 texture_filter = 1
 custom_minimum_size = Vector2(320, 180)
 layout_mode = 3
@@ -48,7 +51,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_5lga8")
-Scroll = NodePath("../TextureRect")
 
 [node name="Bottom" type="BoxContainer" parent="CanvasLayer/Battle" unique_id=2127217993]
 custom_minimum_size = Vector2(200, 48)
@@ -241,5 +243,54 @@ Menu = NodePath("../Battle/Menu")
 visible = false
 BattleManager = NodePath("../Battle")
 BattleUI = NodePath("../BattleUI")
+
+[node name="Transitions" type="Control" parent="CanvasLayer" unique_id=388294331 node_paths=PackedStringArray("BattleManager", "Scroll", "Thief", "Dialogue")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("17_qdoty")
+BattleManager = NodePath("../Battle")
+Scroll = NodePath("../Background")
+Thief = NodePath("ThiefActor")
+Dialogue = NodePath("DialogueBox")
+
+[node name="ThiefActor" parent="CanvasLayer/Transitions" unique_id=826915390 instance=ExtResource("18_tx2yq")]
+position = Vector2(-270, 78)
+
+[node name="DialogueBox" type="Control" parent="CanvasLayer/Transitions" unique_id=2054279900 node_paths=PackedStringArray("TextLabel", "ContinueButton")]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("19_n3tub")
+TextLabel = NodePath("Label")
+ContinueButton = NodePath("Button")
+
+[node name="WindowDefault" parent="CanvasLayer/Transitions/DialogueBox" unique_id=1907450269 instance=ExtResource("2_4qpwf")]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.1
+anchor_bottom = 0.1
+offset_top = 132.0
+offset_right = 316.0
+offset_bottom = 176.0
+
+[node name="Label" type="Label" parent="CanvasLayer/Transitions/DialogueBox" unique_id=1696114543]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 140.0
+offset_right = 280.0
+offset_bottom = 158.0
+theme_override_font_sizes/font_size = 6
+
+[node name="Button" type="Button" parent="CanvasLayer/Transitions/DialogueBox" unique_id=1564214022]
+layout_mode = 0
+offset_left = 263.0
+offset_top = 166.0
+offset_right = 303.0
+offset_bottom = 178.0
+theme_override_font_sizes/font_size = 6
+text = "Continue
+"
 
 [editable path="CanvasLayer/Battle/Menu/Options/Menu"]

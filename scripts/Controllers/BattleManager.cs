@@ -8,8 +8,6 @@ public partial class BattleManager : Node {
 	[Signal] public delegate void BattleEndedEventHandler(bool teamDefeated);
 	[Signal] public delegate void RoundCompletedEventHandler();
 
-
-	[Export] public ScrollingBackground Scroll;
 	private AudioManager Audio;
 	private TurnQueue Queue;
 	private List<Combatant> Team;
@@ -84,8 +82,7 @@ public partial class BattleManager : Node {
 
 		_battleEnded = true;
 
-		if (enemiesDefeated && !teamDefeated)
-			Scroll.AdvanceOneSection();
+		
 
 		EmitSignal(SignalName.BattleEnded, teamDefeated);
 		return true;
