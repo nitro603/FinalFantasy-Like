@@ -7,6 +7,8 @@ using Godot.Collections;
 
 public partial class UIManager : Control {
 	[Signal] public delegate void EnemiesSelectedEventHandler(Array<Combatant> targets);
+	[Signal] public delegate void TargetSelectionCanceledEventHandler();
+
 	
 	[Export] public BattleManager BattleManager;
 	[Export] public CommandMenu Menu;
@@ -28,9 +30,12 @@ public partial class UIManager : Control {
 		CurrentRange = 0;
 		
 		Controller.DecisionByPlayer += (character, action) => {
-			BattleManager.SetLivingTeam();
-			Team = BattleManager.GetTeam();
-			CurrentMember = Team.ElementAt(character);
+			var livingTeam = BattleManager.GetTeam().Where(member => !member.Dead).ToList();
+
+			if (character < 0 || character >= livingTeam.Count)
+				return;
+
+			CurrentMember = livingTeam[character];
 			TargetRange = CurrentMember.Data.TargetRange;
 			
 			string choice = action == 0 ? "Attack" : action == 1 ? "Ability" : action == 2 ? "Defend" : "Nurture";
@@ -66,19 +71,28 @@ public partial class UIManager : Control {
 		if (Targets.Count > 0) {
 			Array<Combatant> targets = new Array<Combatant>(Targets);
 			CurrentRange = 0;
-			
+			SelectingTarget = false;
+			Menu.Open();
 			EmitSignal(SignalName.EnemiesSelected, targets);
 			HideEnemies();
 			ClearEnemiesSelected();
-			Menu.Open();
+			
 		}
 	}
 	public void OnBackButtonPressed() {
 		Menu.Open();
 		HideEnemies();
+
+		if (SelectingTarget) {
+			SelectingTarget = false;
+			CurrentRange = 0;
+			ClearEnemiesSelected();
+			EmitSignal(SignalName.TargetSelectionCanceled);
+		}
 	}
 	
 	public void TargetSelectionMode() {
+		SelectingTarget = true;
 		Menu.Lock();
 		ShowEnemies();
 	}

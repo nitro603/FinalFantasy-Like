@@ -3,7 +3,88 @@
 [ext_resource type="StyleBox" uid="uid://d30kr5t2ok5bb" path="res://new_style_box_flat2.tres" id="1_ceri2"]
 [ext_resource type="Script" uid="uid://cx1v844acpimr" path="res://scripts/Combat/Combatant.cs" id="2_ip3rx"]
 [ext_resource type="Script" uid="uid://cx8rhsjkmlkev" path="res://scripts/UI/UnitStatusPanel.cs" id="3_44hqd"]
+[ext_resource type="Texture2D" uid="uid://2iy74ed071v4" path="res://art/character_sprites/whiskers/whiskers.png" id="4_3lahx"]
 [ext_resource type="StyleBox" uid="uid://dmoyidv6i5x2h" path="res://new_style_box_flat.tres" id="4_l814g"]
+[ext_resource type="Animation" uid="uid://cx76c7ify6rqf" path="res://art/Animations/Team/Attack.res" id="6_3lahx"]
+[ext_resource type="Animation" uid="uid://wsagvel60uob" path="res://art/Animations/Team/Hit.res" id="7_vnnn4"]
+[ext_resource type="Animation" uid="uid://x11ctn6wpshw" path="res://art/Animations/Team/Idle.res" id="8_2e8vl"]
+[ext_resource type="Animation" uid="uid://p24ajcgh7lc6" path="res://art/Animations/Team/Thinking.res" id="9_gmg4t"]
+
+[sub_resource type="Animation" id="Animation_3lahx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/Control/Character/Texture:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2e8vl"]
+_data = {
+&"Attack": ExtResource("6_3lahx"),
+&"Hit": ExtResource("7_vnnn4"),
+&"Idle": ExtResource("8_2e8vl"),
+&"RESET": SubResource("Animation_3lahx"),
+&"Thinking": ExtResource("9_gmg4t")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2e8vl"]
+animation = &"Attack"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gmg4t"]
+animation = &"Hit"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rirr1"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4vc3x"]
+animation = &"Thinking"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_o5j68"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4m5lj"]
+advance_mode = 2
+advance_condition = &"Thinking"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5l1oq"]
+advance_mode = 2
+advance_condition = &"Reset"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ucqvv"]
+advance_mode = 2
+advance_condition = &"Attack"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gmf5y"]
+advance_mode = 2
+advance_condition = &"Reset"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_rirr1"]
+advance_mode = 2
+advance_condition = &"Hit"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4vc3x"]
+advance_mode = 2
+advance_condition = &"Reset"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_sbgbp"]
+states/Attack/node = SubResource("AnimationNodeAnimation_2e8vl")
+states/Attack/position = Vector2(548, 154)
+states/End/position = Vector2(792, 119)
+states/Hit/node = SubResource("AnimationNodeAnimation_gmg4t")
+states/Hit/position = Vector2(387, 73)
+states/Idle/node = SubResource("AnimationNodeAnimation_rirr1")
+states/Idle/position = Vector2(289, 165)
+states/Start/position = Vector2(177, 119)
+states/Thinking/node = SubResource("AnimationNodeAnimation_4vc3x")
+states/Thinking/position = Vector2(370, 254)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_o5j68"), "Idle", "Thinking", SubResource("AnimationNodeStateMachineTransition_4m5lj"), "Thinking", "Idle", SubResource("AnimationNodeStateMachineTransition_5l1oq"), "Idle", "Attack", SubResource("AnimationNodeStateMachineTransition_ucqvv"), "Attack", "Idle", SubResource("AnimationNodeStateMachineTransition_gmf5y"), "Idle", "Hit", SubResource("AnimationNodeStateMachineTransition_rirr1"), "Hit", "Idle", SubResource("AnimationNodeStateMachineTransition_4vc3x")]
 
 [node name="PanelContainer" type="PanelContainer" unique_id=571243705 node_paths=PackedStringArray("Panel")]
 custom_minimum_size = Vector2(36, 42)
@@ -39,10 +120,24 @@ size_flags_vertical = 0
 position = Vector2(18, 26)
 
 [node name="Texture" type="Sprite2D" parent="VBoxContainer/Control/Character" unique_id=543058265]
+texture = ExtResource("4_3lahx")
+offset = Vector2(0, 3)
 flip_h = true
 
 [node name="ProgressBar" type="ProgressBar" parent="VBoxContainer" unique_id=899103824]
 layout_mode = 2
+size_flags_stretch_ratio = 1.26
 theme_override_styles/fill = ExtResource("4_l814g")
 value = 35.0
 show_percentage = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1846556190]
+libraries/ = SubResource("AnimationLibrary_2e8vl")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1759157483]
+tree_root = SubResource("AnimationNodeStateMachine_sbgbp")
+anim_player = NodePath("../AnimationPlayer")
+parameters/conditions/Attack = false
+parameters/conditions/Hit = false
+parameters/conditions/Reset = false
+parameters/conditions/Thinking = false

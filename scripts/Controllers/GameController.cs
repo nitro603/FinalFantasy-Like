@@ -1,5 +1,4 @@
 using Godot;
-using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -31,42 +30,82 @@ public partial class GameController : Node {
 		CurrentPos = 0;
 
 		StartTurn();
+		StartThinking();
 	}
 
-	public void StartTurn() { 
+	public void StartTurn() {
+		BattleManager.RoundCompleted += () =>
+		{
+			GetLivingMembers();
+			CurrentPos = 0;
+			Menu.Open();
+			StartThinking();
+		};
 		Menu.ActionChosen += action => {
 			CurrentAction = action;
-			CurrentTeamMember = LivingTeam.ElementAt(CurrentPos);
+			GetLivingMembers();
 
-			if (action == 0) {
+			CurrentTeamMember = LivingTeam[CurrentPos];
+			if (action == 0 || action == 1) {
 				UIManager.TargetSelectionMode();
 				targeting = true;
 			}
-			
-			GetLivingMembers();
-			
-			EmitSignal(SignalName.DecisionByPlayer, CurrentPos, action);
-			
-			if (!targeting) {
-				CurrentPos++;
-				if (CurrentPos == LivingTeam.Count) { 
-					BattleManager.StartRound();
-					CurrentPos = 0; 
-				}
+			else {
+				CurrentTeamMember.SetThinking(false);
 			}
+
+			CurrentTeamMember.Decision = new BattleAction(CurrentAction);
 			
+
+			EmitSignal(SignalName.DecisionByPlayer, CurrentPos, action);
+			if (!targeting) {
+				AdvanceToNextCharacter();
+			}
 		};
 		UIManager.EnemiesSelected += targets => {
 			GetLivingMembers();
+
 			CurrentTeamMember.Decision = new BattleAction(CurrentAction, targets.ToList());
-			CurrentPos++;
-			if (CurrentPos == LivingTeam.Count) { 
-				BattleManager.StartRound();
-				CurrentPos = 0; 
-			}
-			Debug.Print(CurrentPos.ToString());
+			CurrentTeamMember.SetThinking(false);
+
+			AdvanceToNextCharacter();
 			targeting = false;
 		};
+		
+		UIManager.TargetSelectionCanceled += () => {
+			targeting = false;
+			GetLivingMembers();
+
+			if (CurrentPos >= 0 && CurrentPos < LivingTeam.Count) {
+				CurrentTeamMember = LivingTeam[CurrentPos];
+				CurrentTeamMember.SetThinking(true);
+			}
+		};
+		
+	}
+	
+	private void StartThinking() {
+		GetLivingMembers();
+
+		if (CurrentPos >= LivingTeam.Count)
+			CurrentPos = LivingTeam.Count - 1;
+
+		LivingTeam[CurrentPos].SetThinking(true);
+	}
+	
+	private void AdvanceToNextCharacter() {
+		GetLivingMembers();
+
+		CurrentPos++;
+
+		if (CurrentPos >= LivingTeam.Count) {
+			Menu.Close();
+			BattleManager.StartBattle();
+			CurrentPos = 0;
+			return;
+		}
+
+		StartThinking();
 	}
 
 	public void GetLivingMembers() {
