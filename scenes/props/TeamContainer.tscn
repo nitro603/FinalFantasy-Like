@@ -121,7 +121,6 @@ position = Vector2(18, 26)
 
 [node name="Texture" type="Sprite2D" parent="VBoxContainer/Control/Character" unique_id=543058265]
 texture = ExtResource("4_3lahx")
-offset = Vector2(0, 3)
 flip_h = true
 
 [node name="ProgressBar" type="ProgressBar" parent="VBoxContainer" unique_id=899103824]

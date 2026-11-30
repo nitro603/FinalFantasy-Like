@@ -36,6 +36,7 @@ project/assembly_name="Final_Fantasy_Like"
 
 [gui]
 
+theme/default_font_antialiasing=0
 theme/custom="uid://d1spdp4rcrfa6"
 theme/custom_font="uid://xmk4e7jml2oc"
 

@@ -3,21 +3,48 @@ using Godot;
 
 public partial class ChaseSequence : Node
 {
+	[Export] public GameController Controller;
 	[Export] public BattleManager BattleManager;
+	[Export] public UIManager UIManager;
 	[Export] public ScrollingBackground Scroll;
 	[Export] public ThiefActor Thief;
 	[Export] public DialogueBox Dialogue;
+	[Export] public EncounterLoader Loader;
+	[Export] public EnemySpawner Spawner;
 
 	private bool _sequenceRunning;
 
 	public override void _Ready()
 	{
+		
 		BattleManager.BattleEnded += OnBattleEnded;
 		Scroll.SectionAdvanceStarted += Thief.AppearForSection;
 		Scroll.SectionAdvanced += OnSectionAdvanced;
 		Dialogue.Finished += OnDialogueFinished;
+		
+		Loader.LoadEncounters();
+		SpawnSection(1);
 	}
 
+	private void SpawnSection(int sectionNumber)
+	{
+		EncounterDefinition encounter =
+			Loader.GetEncounter(sectionNumber);
+
+		if (encounter == null)
+		{
+			GD.PushError($"No encounter configured for section {sectionNumber}.");
+			return;
+		}
+
+		GD.Print($"Spawning section {sectionNumber}: {encounter.Enemies.Count} enemies.");
+		Spawner.SpawnEncounter(encounter);
+		
+		BattleManager.RegisterEnemies(Spawner.SpawnedEnemies);
+		UIManager.RegisterSpawnedEnemies(Spawner.SpawnedEnemies);
+		Controller.PrepareEncounter();
+	}
+	
 	private void OnBattleEnded(bool teamDefeated)
 	{
 		if (teamDefeated || _sequenceRunning || !Scroll.CanAdvance)
@@ -35,9 +62,12 @@ public partial class ChaseSequence : Node
 	private async void OnDialogueFinished()
 	{
 		await Thief.RunAwayAsync();
-		_sequenceRunning = false;
+		
+		int nextEncounterSection = Scroll.CurrentSection + 1;
+		SpawnSection(nextEncounterSection);
 
-		// Enemy spawning / next encounter can be added here later.
+		_sequenceRunning = false;
+		
 	}
 
 	private static string[] GetLinesForSection(int section)

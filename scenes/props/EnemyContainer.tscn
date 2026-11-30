@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cx1v844acpimr" path="res://scripts/Combat/Combatant.cs" id="2_kmylu"]
 [ext_resource type="Script" uid="uid://cx8rhsjkmlkev" path="res://scripts/UI/UnitStatusPanel.cs" id="3_u5dt3"]
 [ext_resource type="StyleBox" uid="uid://dmoyidv6i5x2h" path="res://new_style_box_flat.tres" id="4_3mrcl"]
+[ext_resource type="Texture2D" uid="uid://chhn8um2mf3c8" path="res://art/white_circle.png" id="4_peooh"]
 [ext_resource type="Animation" uid="uid://csuybvhc5vt04" path="res://art/Animations/Enemies/Attack.res" id="6_0nf0c"]
 [ext_resource type="Animation" uid="uid://vymbo0jc3ohq" path="res://art/Animations/Enemies/Hit.res" id="7_spqlp"]
 [ext_resource type="Animation" uid="uid://bjtoxeiw8m2kc" path="res://art/Animations/Enemies/Idle.res" id="8_lcsoc"]
@@ -108,6 +109,7 @@ size_flags_vertical = 0
 position = Vector2(18, 26)
 
 [node name="Texture" type="Sprite2D" parent="VBoxContainer/Control/Character" unique_id=543058265]
+texture = ExtResource("4_peooh")
 
 [node name="ProgressBar" type="ProgressBar" parent="VBoxContainer" unique_id=899103824]
 visible = false

@@ -16,6 +16,9 @@
 [ext_resource type="Script" uid="uid://oalsyulhfbf8" path="res://scripts/Controllers/UIManager.cs" id="10_n3tub"]
 [ext_resource type="Script" uid="uid://c6u2c2osoahnt" path="res://scripts/Controllers/GameController.cs" id="11_d1my0"]
 [ext_resource type="PackedScene" uid="uid://s0v7y0h31n8t" path="res://scenes/MainScenes/game_over_overlay.tscn" id="12_2l1sw"]
+[ext_resource type="Script" uid="uid://bijms27fule53" path="res://scripts/UI/EnemySpawner/EnemySpawner.cs" id="12_d1my0"]
+[ext_resource type="Script" uid="uid://smjg164q53jx" path="res://scripts/UI/EnemySpawner/EncounterLoader.cs" id="12_tx2yq"]
+[ext_resource type="Resource" uid="uid://bpqe74p37jvka" path="res://data/Demo_Enemy2.tres" id="14_2l1sw"]
 [ext_resource type="Script" uid="uid://bubcm8n3vq6eu" path="res://scripts/Controllers/ChaseSequence.cs" id="17_qdoty"]
 [ext_resource type="PackedScene" uid="uid://cbkapiqvuy4wv" path="res://scenes/props/ThiefActor.tscn" id="18_tx2yq"]
 [ext_resource type="Script" uid="uid://dwf0mesught81" path="res://scripts/UI/DialogueBox.cs" id="19_n3tub"]
@@ -178,43 +181,60 @@ offset_top = 9.0
 offset_right = 67.0
 offset_bottom = 49.0
 
-[node name="PanelContainer" parent="CanvasLayer/Battle/Enemies" unique_id=1860379664 instance=ExtResource("8_qdoty")]
-layout_mode = 1
-offset_left = 17.0
-offset_top = 32.0
-offset_right = 59.0
-offset_bottom = 82.0
-Data = ExtResource("9_tx2yq")
-
-[node name="PanelContainer2" parent="CanvasLayer/Battle/Enemies" unique_id=2087337238 instance=ExtResource("8_qdoty")]
-layout_mode = 0
+[node name="Slot0" type="Control" parent="CanvasLayer/Battle/Enemies" unique_id=2140376512]
 anchors_preset = 0
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = -2.0
-offset_top = 7.0
-offset_right = 40.0
-offset_bottom = 57.0
-grow_horizontal = 1
-grow_vertical = 1
-Data = ExtResource("9_tx2yq")
+offset_left = -27.0
+offset_top = 38.0
+offset_right = 13.0
+offset_bottom = 78.0
 
-[node name="PanelContainer3" parent="CanvasLayer/Battle/Enemies" unique_id=1983991596 instance=ExtResource("8_qdoty")]
-layout_mode = 0
+[node name="Slot1" type="Control" parent="CanvasLayer/Battle/Enemies" unique_id=1551962015]
 anchors_preset = 0
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
+offset_left = -27.0
+offset_top = 78.0
+offset_right = 13.0
+offset_bottom = 118.0
+
+[node name="Slot2" type="Control" parent="CanvasLayer/Battle/Enemies" unique_id=417276984]
+anchors_preset = 0
+offset_left = -17.0
+offset_right = 23.0
+offset_bottom = 40.0
+
+[node name="Slot3" type="Control" parent="CanvasLayer/Battle/Enemies" unique_id=583278421]
+anchors_preset = 0
+offset_left = 5.0
+offset_top = 25.0
+offset_right = 45.0
+offset_bottom = 65.0
+
+[node name="Slot4" type="Control" parent="CanvasLayer/Battle/Enemies" unique_id=1468643330]
+anchors_preset = 0
 offset_left = -5.0
 offset_top = 60.0
-offset_right = 37.0
-offset_bottom = 110.0
-grow_horizontal = 1
-grow_vertical = 1
-Data = ExtResource("9_tx2yq")
+offset_right = 35.0
+offset_bottom = 100.0
+
+[node name="Slot5" type="Control" parent="CanvasLayer/Battle/Enemies" unique_id=1648410412]
+anchors_preset = 0
+offset_left = 29.0
+offset_top = 59.0
+offset_right = 69.0
+offset_bottom = 99.0
+
+[node name="Slot6" type="Control" parent="CanvasLayer/Battle/Enemies" unique_id=1874753666]
+anchors_preset = 0
+offset_left = 13.0
+offset_top = -3.0
+offset_right = 53.0
+offset_bottom = 37.0
+
+[node name="Slot7" type="Control" parent="CanvasLayer/Battle/Enemies" unique_id=852177489]
+anchors_preset = 0
+offset_left = 40.0
+offset_top = 15.0
+offset_right = 80.0
+offset_bottom = 55.0
 
 [node name="BattleUI" type="Control" parent="CanvasLayer" unique_id=439213850 node_paths=PackedStringArray("BattleManager", "Menu", "Controller")]
 layout_mode = 3
@@ -234,26 +254,27 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 script = ExtResource("11_d1my0")
 BattleManager = NodePath("../Battle")
 UIManager = NodePath("../BattleUI")
 Menu = NodePath("../Battle/Menu")
 
-[node name="GameOver_Overlay" parent="CanvasLayer" unique_id=672483883 node_paths=PackedStringArray("BattleManager", "BattleUI") instance=ExtResource("12_2l1sw")]
-visible = false
-BattleManager = NodePath("../Battle")
-BattleUI = NodePath("../BattleUI")
-
-[node name="Transitions" type="Control" parent="CanvasLayer" unique_id=388294331 node_paths=PackedStringArray("BattleManager", "Scroll", "Thief", "Dialogue")]
+[node name="Transitions" type="Control" parent="CanvasLayer" unique_id=388294331 node_paths=PackedStringArray("Controller", "BattleManager", "UIManager", "Scroll", "Thief", "Dialogue", "Loader", "Spawner")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 script = ExtResource("17_qdoty")
+Controller = NodePath("../GameController")
 BattleManager = NodePath("../Battle")
+UIManager = NodePath("../BattleUI")
 Scroll = NodePath("../Background")
 Thief = NodePath("ThiefActor")
 Dialogue = NodePath("DialogueBox")
+Loader = NodePath("../EnemySpawner/JsonLoader")
+Spawner = NodePath("../EnemySpawner")
 
 [node name="ThiefActor" parent="CanvasLayer/Transitions" unique_id=826915390 instance=ExtResource("18_tx2yq")]
 position = Vector2(-270, 78)
@@ -292,5 +313,29 @@ offset_bottom = 178.0
 theme_override_font_sizes/font_size = 6
 text = "Continue
 "
+
+[node name="GameOver_Overlay" parent="CanvasLayer" unique_id=672483883 node_paths=PackedStringArray("BattleManager", "BattleUI") instance=ExtResource("12_2l1sw")]
+visible = false
+BattleManager = NodePath("../Battle")
+BattleUI = NodePath("../BattleUI")
+
+[node name="EnemySpawner" type="Control" parent="CanvasLayer" unique_id=1024430759 node_paths=PackedStringArray("SlotsContainer")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+script = ExtResource("12_d1my0")
+EnemyScene = ExtResource("8_qdoty")
+SlotsContainer = NodePath("../Battle/Enemies")
+MonkeStats = ExtResource("14_2l1sw")
+MonkeButBiggerStats = ExtResource("9_tx2yq")
+
+[node name="JsonLoader" type="Control" parent="CanvasLayer/EnemySpawner" unique_id=41937689]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+script = ExtResource("12_tx2yq")
 
 [editable path="CanvasLayer/Battle/Menu/Options/Menu"]
