@@ -72,11 +72,11 @@ public partial class UIManager : Control {
 			Array<Combatant> targets = new Array<Combatant>(Targets);
 			CurrentRange = 0;
 			SelectingTarget = false;
-
+			Menu.Open();
 			EmitSignal(SignalName.EnemiesSelected, targets);
 			HideEnemies();
 			ClearEnemiesSelected();
-			Menu.Open();
+			
 		}
 	}
 	public void OnBackButtonPressed() {

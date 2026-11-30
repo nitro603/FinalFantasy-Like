@@ -50,8 +50,7 @@ public partial class BattleManager : Node {
 		foreach (var character in Queue.CurrentTurnOrder.ToList()) {
 
 			if (FinishBattleIfOver()){
-				Scroll.AdvanceOneSection();
-			return;
+				return;
 			}
 			if (character.Decision.Action != 0 || character.Dead)
 					continue;
@@ -63,6 +62,7 @@ public partial class BattleManager : Node {
 			await BasicAttackAsync(character, targets);
 
 			if (FinishBattleIfOver())
+				
 				return;
 		}
 
@@ -73,8 +73,11 @@ public partial class BattleManager : Node {
 	
 	private bool FinishBattleIfOver()
 	{
-		if (_battleEnded)
+		if (_battleEnded) {
+			Scroll.AdvanceOneSection();
 			return true;
+		}
+			
 
 		bool teamDefeated = Team.Count == 0 || Team.All(member => member.Dead);
 		bool enemiesDefeated = Enemies.Count == 0 || Enemies.All(enemy => enemy.Dead);
