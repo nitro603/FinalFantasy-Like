@@ -17,11 +17,14 @@ public partial class GameOver_Overlay : Control
 
 	private void OnBattleEnded(bool teamDefeated)
 	{
-		MessageLabel.Text = teamDefeated ? "GAME OVER" : "VICTORY";
-		RetryButton.Text = teamDefeated ? "Retry" : "Play Again";
-
-		BattleUI.Hide();
-		Show();
+		if (teamDefeated) {
+			MessageLabel.Text = "GAME OVER";
+			RetryButton.Text = "Retry";
+	
+			BattleUI.Hide();
+			Show();
+		}
+		
 	}
 
 	private void OnRetryPressed()

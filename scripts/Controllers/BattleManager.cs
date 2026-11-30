@@ -73,11 +73,8 @@ public partial class BattleManager : Node {
 	
 	private bool FinishBattleIfOver()
 	{
-		if (_battleEnded) {
-			Scroll.AdvanceOneSection();
+		if (_battleEnded)
 			return true;
-		}
-			
 
 		bool teamDefeated = Team.Count == 0 || Team.All(member => member.Dead);
 		bool enemiesDefeated = Enemies.Count == 0 || Enemies.All(enemy => enemy.Dead);
@@ -86,8 +83,11 @@ public partial class BattleManager : Node {
 			return false;
 
 		_battleEnded = true;
+
+		if (enemiesDefeated && !teamDefeated)
+			Scroll.AdvanceOneSection();
+
 		EmitSignal(SignalName.BattleEnded, teamDefeated);
-		
 		return true;
 	}
 	
