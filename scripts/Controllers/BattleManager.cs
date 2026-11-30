@@ -6,6 +6,8 @@ using System.Linq;
 
 public partial class BattleManager : Node {
 	[Signal] public delegate void BattleEndedEventHandler(bool teamDefeated);
+	[Signal] public delegate void RoundCompletedEventHandler();
+
 
 	[Export] public ScrollingBackground Scroll;
 	private AudioManager Audio;
@@ -22,7 +24,6 @@ public partial class BattleManager : Node {
 		Team = new List<Combatant>();
 		Enemies = new List<Combatant>();
 		GroupCombatants(combatants);
-		GD.Print(Team.ElementAt(0).Data.Name);
 		SetOpponents();
 
 		Queue = new TurnQueue(combatants);
@@ -47,12 +48,13 @@ public partial class BattleManager : Node {
 
 		MakeEnemyDecisions();
 		foreach (var character in Queue.CurrentTurnOrder.ToList()) {
-			
-			if (FinishBattleIfOver())
-				return;
 
+			if (FinishBattleIfOver()){
+				Scroll.AdvanceOneSection();
+			return;
+			}
 			if (character.Decision.Action != 0 || character.Dead)
-				continue;
+					continue;
 
 			var targets = ResolveTargets(character);
 			if (targets.Count == 0)
@@ -61,11 +63,12 @@ public partial class BattleManager : Node {
 			await BasicAttackAsync(character, targets);
 
 			if (FinishBattleIfOver())
-			//	Scroll.AdvanceOneSection();
 				return;
 		}
 
 		EndRound();
+		if (!FinishBattleIfOver())
+			EmitSignal(SignalName.RoundCompleted);
 	}
 	
 	private bool FinishBattleIfOver()

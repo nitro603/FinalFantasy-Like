@@ -7,6 +7,8 @@ using Godot.Collections;
 
 public partial class UIManager : Control {
 	[Signal] public delegate void EnemiesSelectedEventHandler(Array<Combatant> targets);
+	[Signal] public delegate void TargetSelectionCanceledEventHandler();
+
 	
 	[Export] public BattleManager BattleManager;
 	[Export] public CommandMenu Menu;
@@ -69,7 +71,8 @@ public partial class UIManager : Control {
 		if (Targets.Count > 0) {
 			Array<Combatant> targets = new Array<Combatant>(Targets);
 			CurrentRange = 0;
-			
+			SelectingTarget = false;
+
 			EmitSignal(SignalName.EnemiesSelected, targets);
 			HideEnemies();
 			ClearEnemiesSelected();
@@ -79,9 +82,17 @@ public partial class UIManager : Control {
 	public void OnBackButtonPressed() {
 		Menu.Open();
 		HideEnemies();
+
+		if (SelectingTarget) {
+			SelectingTarget = false;
+			CurrentRange = 0;
+			ClearEnemiesSelected();
+			EmitSignal(SignalName.TargetSelectionCanceled);
+		}
 	}
 	
 	public void TargetSelectionMode() {
+		SelectingTarget = true;
 		Menu.Lock();
 		ShowEnemies();
 	}

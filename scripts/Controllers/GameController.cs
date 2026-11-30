@@ -33,19 +33,29 @@ public partial class GameController : Node {
 		StartThinking();
 	}
 
-	public void StartTurn() { 
+	public void StartTurn() {
+		BattleManager.RoundCompleted += () =>
+		{
+			GetLivingMembers();
+			CurrentPos = 0;
+			Menu.Open();
+			StartThinking();
+		};
 		Menu.ActionChosen += action => {
 			CurrentAction = action;
 			GetLivingMembers();
 
 			CurrentTeamMember = LivingTeam[CurrentPos];
-			if (action == 0) {
+			if (action == 0 || action == 1) {
 				UIManager.TargetSelectionMode();
 				targeting = true;
 			}
-			
+			else {
+				CurrentTeamMember.SetThinking(false);
+			}
+
 			CurrentTeamMember.Decision = new BattleAction(CurrentAction);
-			CurrentTeamMember.SetThinking(false);
+			
 
 			EmitSignal(SignalName.DecisionByPlayer, CurrentPos, action);
 			if (!targeting) {
@@ -61,6 +71,17 @@ public partial class GameController : Node {
 			AdvanceToNextCharacter();
 			targeting = false;
 		};
+		
+		UIManager.TargetSelectionCanceled += () => {
+			targeting = false;
+			GetLivingMembers();
+
+			if (CurrentPos >= 0 && CurrentPos < LivingTeam.Count) {
+				CurrentTeamMember = LivingTeam[CurrentPos];
+				CurrentTeamMember.SetThinking(true);
+			}
+		};
+		
 	}
 	
 	private void StartThinking() {

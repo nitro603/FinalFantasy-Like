@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Threading.Tasks;
 using Godot;
 
@@ -28,9 +29,13 @@ public partial class Combatant : Node {
 		_animationTree.Active = true;
 		_playback = (AnimationNodeStateMachinePlayback)
 		_animationTree.Get("parameters/playback");
+		
+		if (_playback != null)
+			_playback.Travel("Idle");
 	}
 	
 	public void SetThinking(bool thinking) {
+		Debug.Print(thinking.ToString());
 		if (Dead || _playback == null)
 			return;
 
