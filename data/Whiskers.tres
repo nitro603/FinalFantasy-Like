@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CombatantStats" format=3 uid="uid://dg2kvxdypapyj"]
 
 [ext_resource type="Script" uid="uid://r1mm0exotre4" path="res://data/CombatantStats.cs" id="1_ansev"]
-[ext_resource type="Texture2D" uid="uid://2iy74ed071v4" path="res://art/character_sprites/whiskers/whiskers.png" id="1_ibuae"]
+[ext_resource type="Texture2D" uid="uid://bvwkfj6fjwu7b" path="res://art/character_sprites/whiskers/whiskers2.png" id="1_ibuae"]
 
 [resource]
 script = ExtResource("1_ansev")

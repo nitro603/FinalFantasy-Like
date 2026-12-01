@@ -7,6 +7,9 @@ using System.Linq;
 public partial class BattleManager : Node {
 	[Signal] public delegate void BattleEndedEventHandler(bool teamDefeated);
 	[Signal] public delegate void RoundCompletedEventHandler();
+	[Signal] public delegate void BattleStartedEventHandler();
+	[Signal] public delegate void BattleLogEntryEventHandler(string message);
+	[Signal] public delegate void EnemiesChangedEventHandler();
 
 	private AudioManager Audio;
 	private TurnQueue Queue;
@@ -33,11 +36,16 @@ public partial class BattleManager : Node {
 		if (_battleRunning || _battleEnded)
 			return;
 
+		StartBattleLog();
+
 		_battleRunning = true;
-		try {
+
+		try
+		{
 			await RunBattleAsync();
 		}
-		finally {
+		finally
+		{
 			_battleRunning = false;
 		}
 	}
@@ -107,18 +115,22 @@ public partial class BattleManager : Node {
 	
 	private void EndRound() {
 		
-		foreach (var dead in Enemies.Where(e => e.Dead).ToList()) {
-		   Enemies.Remove(dead);
-		   dead.QueueFree();
-		}
+		RemoveDead();
 		Queue = new TurnQueue(Team.Concat(Enemies).Where(c => !c.Dead).ToList());
 	}
 
 	public void RemoveDead() {
-		foreach (var dead in Enemies.Where(e => e.Dead).ToList()) {
+		bool changed = false;
+
+		foreach (Combatant dead in Enemies.Where(enemy => enemy.Dead).ToList())
+		{
 			Enemies.Remove(dead);
 			dead.QueueFree();
+			changed = true;
 		}
+
+		if (changed)
+			EmitSignal(SignalName.EnemiesChanged);
 	}
 
 	private bool BattleOver() {
@@ -133,18 +145,16 @@ public partial class BattleManager : Node {
 			if (target == null || target.Dead)
 				continue;
 
-			CalculationResult result = DamageCalculator.basicAttack(
-				attacker.Data.AttackDmg,
-				target.Data.Defense
-			);
-
+			CalculationResult result = DamageCalculator.basicAttack(attacker.Data.AttackDmg, target.Data.Defense);
 			target.TakeDamage(result.Damage);
-			Audio.PlayHit();
-			foreach (var member in targets) {
-				Debug.Print( "(" + attacker.Data.Name + ") attacks (" + member.Data.Name + ") with " + result.Damage + " attack points");
-			}
-			
 
+			AppendBattleLog($"({attacker.Data.Name}) attacks ({target.Data.Name}) " + $"with {result.Damage} attack points");
+
+			if (target.Dead) {
+				AppendBattleLog($"{target.Data.Name} is defeated");
+			}
+
+			Audio.PlayHit();
 			await target.PlayOneShotAsync("Hit");
 		}
 	}
@@ -160,8 +170,19 @@ public partial class BattleManager : Node {
 		}
 
 		_battleEnded = false;
+		EmitSignal(SignalName.EnemiesChanged);
 	}
 
+	public void AppendBattleLog(string message)
+	{
+		EmitSignal(SignalName.BattleLogEntry, message);
+	}
+
+	public void StartBattleLog()
+	{
+		EmitSignal(SignalName.BattleStarted);
+	}
+	
 	public List<Combatant> GetTeam() {
 		return Team;
 	}

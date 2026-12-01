@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://c6sk481a4j4v" path="res://scenes/props/Menu.tscn" id="3_aeua8"]
 [ext_resource type="PackedScene" uid="uid://dwrd2tqvlmnl1" path="res://scenes/props/TeamContainer.tscn" id="4_b5l66"]
 [ext_resource type="Resource" uid="uid://cxtff6xyhjuxc" path="res://data/Pedrolino.tres" id="5_8cfr8"]
+[ext_resource type="Script" uid="uid://cmstnfxovdou3" path="res://scripts/UI/BattleLog/BattleLog.cs" id="6_2l1sw"]
 [ext_resource type="Script" uid="uid://clr406y5pgbsj" path="res://scripts/UI/CommandMenu.cs" id="6_8cfr8"]
 [ext_resource type="Resource" uid="uid://d3kjmc6wbt5u3" path="res://data/Reina.tres" id="6_u3ke2"]
 [ext_resource type="Resource" uid="uid://dg2kvxdypapyj" path="res://data/Whiskers.tres" id="7_dk2hc"]
@@ -70,9 +71,25 @@ alignment = 1
 [node name="Enemies" parent="CanvasLayer/Battle/Bottom" unique_id=893566477 instance=ExtResource("2_4qpwf")]
 layout_mode = 2
 
-[node name="Players" parent="CanvasLayer/Battle/Bottom" unique_id=1605764764 instance=ExtResource("2_4qpwf")]
+[node name="LogContainer" type="Control" parent="CanvasLayer/Battle/Bottom" unique_id=1132558190]
 layout_mode = 2
+
+[node name="Window" parent="CanvasLayer/Battle/Bottom/LogContainer" unique_id=1605764764 instance=ExtResource("2_4qpwf")]
+layout_mode = 0
+offset_left = -212.0
+offset_right = -4.0
+offset_bottom = 48.0
 size_flags_stretch_ratio = 2.0
+
+[node name="Logs" type="RichTextLabel" parent="CanvasLayer/Battle/Bottom/LogContainer" unique_id=556675752 node_paths=PackedStringArray("BattleManager")]
+layout_mode = 0
+offset_left = -202.0
+offset_top = 3.0
+offset_right = -17.0
+offset_bottom = 43.0
+theme_override_font_sizes/normal_font_size = 6
+script = ExtResource("6_2l1sw")
+BattleManager = NodePath("../../..")
 
 [node name="Menu" type="Control" parent="CanvasLayer/Battle" unique_id=429525748 node_paths=PackedStringArray("Container", "AttackButton", "AbilityButton", "DefendButton", "NurtureButton", "ConfirmButton", "BackButton")]
 anchors_preset = 0
@@ -121,10 +138,10 @@ mouse_filter = 2
 
 [node name="Team" type="Control" parent="CanvasLayer/Battle" unique_id=663770974]
 anchors_preset = 0
-offset_left = 173.0
-offset_top = 9.0
-offset_right = 330.0
-offset_bottom = 123.0
+offset_left = 157.0
+offset_top = 6.0
+offset_right = 314.0
+offset_bottom = 120.0
 
 [node name="Pedrolino" parent="CanvasLayer/Battle/Team" unique_id=571243705 instance=ExtResource("4_b5l66")]
 layout_mode = 1
@@ -280,6 +297,7 @@ Spawner = NodePath("../EnemySpawner")
 position = Vector2(-270, 78)
 
 [node name="DialogueBox" type="Control" parent="CanvasLayer/Transitions" unique_id=2054279900 node_paths=PackedStringArray("TextLabel", "ContinueButton")]
+visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0

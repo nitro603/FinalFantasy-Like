@@ -66,6 +66,9 @@ public partial class Combatant : PanelContainer{
 		Panel.ReduceByAttack(opponentDamage);
 		CurrentHp = CurrentHp - opponentDamage < 0 ? 0 : CurrentHp - opponentDamage;
 		Dead = CurrentHp == 0;
+		
+		if (Dead)
+			Modulate = new Color(1, 1, 1, 0);
 	}
 
 	public void SetAI(AutoBattler ai) {
