@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://c6u2c2osoahnt" path="res://scripts/Controllers/GameController.cs" id="11_d1my0"]
 [ext_resource type="PackedScene" uid="uid://s0v7y0h31n8t" path="res://scenes/MainScenes/game_over_overlay.tscn" id="12_2l1sw"]
 [ext_resource type="Script" uid="uid://bijms27fule53" path="res://scripts/UI/EnemySpawner/EnemySpawner.cs" id="12_d1my0"]
+[ext_resource type="PackedScene" uid="uid://5wf1nfxhkjmy" path="res://scenes/mini_game_controller.tscn" id="12_is6c3"]
 [ext_resource type="Script" uid="uid://smjg164q53jx" path="res://scripts/UI/EnemySpawner/EncounterLoader.cs" id="12_tx2yq"]
 [ext_resource type="Resource" uid="uid://bpqe74p37jvka" path="res://data/Demo_Enemy2.tres" id="14_2l1sw"]
 [ext_resource type="Script" uid="uid://bubcm8n3vq6eu" path="res://scripts/Controllers/ChaseSequence.cs" id="17_qdoty"]
@@ -252,6 +253,10 @@ offset_left = 40.0
 offset_top = 15.0
 offset_right = 80.0
 offset_bottom = 55.0
+
+[node name="MiniGameController" parent="CanvasLayer/Battle" unique_id=659543781 node_paths=PackedStringArray("game_controler") instance=ExtResource("12_is6c3")]
+layout_mode = 0
+game_controler = NodePath("../../GameController")
 
 [node name="BattleUI" type="Control" parent="CanvasLayer" unique_id=439213850 node_paths=PackedStringArray("BattleManager", "Menu", "Controller")]
 layout_mode = 3

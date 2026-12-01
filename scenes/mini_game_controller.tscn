@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://5wf1nfxhkjmy"]
+
+[ext_resource type="Script" uid="uid://da633vqnbkypc" path="res://scripts/MiniGames/MiniGameController.gd" id="1_l33ny"]
+[ext_resource type="PackedScene" uid="uid://kagk5v3di6cx" path="res://scenes/MiniGames/whiskers_mini_game.tscn" id="2_8uu67"]
+
+[node name="MiniGameController" type="Control" unique_id=659543781 node_paths=PackedStringArray("game_controler")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_l33ny")
+game_controler = NodePath("")
+whiskers_minigame = ExtResource("2_8uu67")
