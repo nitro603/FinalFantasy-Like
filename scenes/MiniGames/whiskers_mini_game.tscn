@@ -65,3 +65,15 @@ position = Vector2(24.802711, 16.879543)
 scale = Vector2(0.9972484, 0.997159)
 build_mode = 1
 polygon = PackedVector2Array(-23.868387, 69.31739, 135.57033, 69.31739, 135.57033, 73.32878, -23.868387, 73.32878)
+
+[node name="UI" type="Control" parent="." unique_id=266794449]
+anchors_preset = 0
+offset_left = 119.0
+offset_top = 1.0
+offset_right = 159.0
+offset_bottom = 41.0
+
+[node name="Label" type="Label" parent="UI" unique_id=2140982286]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 18.0

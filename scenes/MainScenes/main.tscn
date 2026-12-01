@@ -19,7 +19,10 @@
 [ext_resource type="Script" uid="uid://bijms27fule53" path="res://scripts/UI/EnemySpawner/EnemySpawner.cs" id="12_d1my0"]
 [ext_resource type="PackedScene" uid="uid://5wf1nfxhkjmy" path="res://scenes/mini_game_controller.tscn" id="12_is6c3"]
 [ext_resource type="Script" uid="uid://smjg164q53jx" path="res://scripts/UI/EnemySpawner/EncounterLoader.cs" id="12_tx2yq"]
+[ext_resource type="PackedScene" uid="uid://bqejkvlkh6g5r" path="res://scenes/MiniGames/reina_mini_game.tscn" id="13_nnjas"]
 [ext_resource type="Resource" uid="uid://bpqe74p37jvka" path="res://data/Demo_Enemy2.tres" id="14_2l1sw"]
+[ext_resource type="Script" uid="uid://b28f8d361p4qr" path="res://scripts/MiniGames/reina_mini_game.gd" id="14_j31vd"]
+[ext_resource type="PackedScene" uid="uid://kagk5v3di6cx" path="res://scenes/MiniGames/whiskers_mini_game.tscn" id="15_ggoom"]
 [ext_resource type="Script" uid="uid://bubcm8n3vq6eu" path="res://scripts/Controllers/ChaseSequence.cs" id="17_qdoty"]
 [ext_resource type="PackedScene" uid="uid://cbkapiqvuy4wv" path="res://scenes/props/ThiefActor.tscn" id="18_tx2yq"]
 [ext_resource type="Script" uid="uid://dwf0mesught81" path="res://scripts/UI/DialogueBox.cs" id="19_n3tub"]
@@ -239,7 +242,17 @@ offset_bottom = 55.0
 
 [node name="MiniGameController" parent="CanvasLayer/Battle" unique_id=659543781 node_paths=PackedStringArray("game_controler") instance=ExtResource("12_is6c3")]
 layout_mode = 0
+offset_right = 0.0
+offset_bottom = 0.0
 game_controler = NodePath("../../GameController")
+
+[node name="ReinaMiniGame" parent="CanvasLayer/Battle/MiniGameController" unique_id=1823603812 instance=ExtResource("13_nnjas")]
+layout_mode = 0
+script = ExtResource("14_j31vd")
+
+[node name="WhiskersMiniGame" parent="CanvasLayer/Battle/MiniGameController" unique_id=665028031 instance=ExtResource("15_ggoom")]
+visible = false
+layout_mode = 0
 
 [node name="BattleUI" type="Control" parent="CanvasLayer" unique_id=439213850 node_paths=PackedStringArray("BattleManager", "Menu", "Controller")]
 layout_mode = 3

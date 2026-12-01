@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bqejkvlkh6g5r"]
+
+[ext_resource type="Texture2D" uid="uid://2m88pyiukskd" path="res://art/nine_patch_black_tile.png" id="1_m7qdf"]
+[ext_resource type="Script" uid="uid://e63pfc2hlmtq" path="res://scenes/MiniGames/reina_mini_game.gd" id="2_smfy7"]
+[ext_resource type="Script" uid="uid://ce7q1kuxbpkgk" path="res://scripts/MiniGames/targets.gd" id="3_n4e75"]
+[ext_resource type="Texture2D" uid="uid://cg2k1yc24o48i" path="res://icon.svg" id="4_autbd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_307k4"]
+size = Vector2(132, 63)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d8oo1"]
+radius = 84.0238
+
+[node name="ReinaMiniGame" type="NinePatchRect" unique_id=1823603812]
+texture_filter = 1
+custom_minimum_size = Vector2(160, 90)
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 190.0
+offset_bottom = 120.0
+size_flags_horizontal = 3
+texture = ExtResource("1_m7qdf")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+script = ExtResource("2_smfy7")
+
+[node name="SpawnArea" type="Area2D" parent="." unique_id=1154701832]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnArea" unique_id=651054770]
+position = Vector2(80, 44.5)
+shape = SubResource("RectangleShape2D_307k4")
+
+[node name="Targets" type="Area2D" parent="." unique_id=1004622739]
+position = Vector2(146, 76)
+scale = Vector2(0.15, 0.15)
+script = ExtResource("3_n4e75")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Targets" unique_id=1963322650]
+shape = SubResource("CircleShape2D_d8oo1")
+
+[node name="Sprite2D" type="Sprite2D" parent="Targets" unique_id=430459686]
+texture = ExtResource("4_autbd")
+
+[node name="UI" type="Control" parent="." unique_id=885808426]
+anchors_preset = 0
+offset_left = 119.0
+offset_top = 1.0
+offset_right = 159.0
+offset_bottom = 41.0
+
+[node name="Label" type="Label" parent="UI" unique_id=1589425494]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 18.0

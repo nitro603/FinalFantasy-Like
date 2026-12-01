@@ -29,7 +29,6 @@ func _process(_delta: float) -> void:
 	pass
 
 func spawn_mini_game(character: int, action: int):
-	print("but my income backwards")
 	current_character = character
 	if action == 1:
 		if character == 0:
