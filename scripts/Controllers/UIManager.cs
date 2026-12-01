@@ -105,7 +105,7 @@ public partial class UIManager : Control {
 	public void TargetSelectionMode() {
 		SelectingTarget = true;
 		Menu.Lock();
-		ShowEnemies();
+		ShowEnemies(); 
 	}
 	
 
