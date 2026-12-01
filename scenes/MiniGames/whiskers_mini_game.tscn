@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://kagk5v3di6cx"]
+
+[ext_resource type="Texture2D" uid="uid://2m88pyiukskd" path="res://art/nine_patch_black_tile.png" id="1_3n2m5"]
+[ext_resource type="Script" uid="uid://bbutimr2ri28c" path="res://scripts/MiniGames/WhiskersMiniGame.gd" id="2_7owjv"]
+[ext_resource type="Script" uid="uid://bggld4fxb0mkp" path="res://scenes/MiniGames/ball.gd" id="3_7owjv"]
+[ext_resource type="Texture2D" uid="uid://cg2k1yc24o48i" path="res://icon.svg" id="3_k8lu6"]
+[ext_resource type="Script" uid="uid://cgkc7kvc5nv58" path="res://scripts/MiniGames/paddle.gd" id="5_k8lu6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nq4bk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nq4bk"]
+
+[node name="WhiskersMiniGame" type="NinePatchRect" unique_id=665028031 node_paths=PackedStringArray("ball")]
+texture_filter = 1
+custom_minimum_size = Vector2(160, 90)
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 190.0
+offset_bottom = 120.0
+size_flags_horizontal = 3
+texture = ExtResource("1_3n2m5")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+script = ExtResource("2_7owjv")
+ball = NodePath("Ball")
+
+[node name="Ball" type="CharacterBody2D" parent="." unique_id=345856051]
+position = Vector2(80, 14)
+script = ExtResource("3_7owjv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=1975035412]
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_nq4bk")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ball" unique_id=1052909595]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("3_k8lu6")
+
+[node name="paddle" type="CharacterBody2D" parent="." unique_id=91223288]
+position = Vector2(80, 83)
+script = ExtResource("5_k8lu6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="paddle" unique_id=869495438]
+scale = Vector2(2, 0.5)
+shape = SubResource("RectangleShape2D_nq4bk")
+
+[node name="Sprite2D" type="Sprite2D" parent="paddle" unique_id=1976446490]
+scale = Vector2(0.3, 0.09)
+texture = ExtResource("3_k8lu6")
+
+[node name="MiniGameBorder" type="StaticBody2D" parent="." unique_id=555134941]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="MiniGameBorder" unique_id=1026813940]
+position = Vector2(24.802711, 16.879543)
+scale = Vector2(0.9972484, 0.997159)
+build_mode = 1
+polygon = PackedVector2Array(-24, -16, 135, -16, 135, 72, -24, 71)
+
+[node name="MiniGameFloor" type="StaticBody2D" parent="." unique_id=1018061721]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="MiniGameFloor" unique_id=1846307046]
+position = Vector2(24.802711, 16.879543)
+scale = Vector2(0.9972484, 0.997159)
+build_mode = 1
+polygon = PackedVector2Array(-23.868387, 69.31739, 135.57033, 69.31739, 135.57033, 73.32878, -23.868387, 73.32878)
