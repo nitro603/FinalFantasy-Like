@@ -3,7 +3,7 @@ using System.Threading.Tasks;
 using Godot;
 
 
-public partial class Combatant : Node {
+public partial class Combatant : PanelContainer{
 	[Export] public int MaxHp = 100;
 	[Export] public int CurrentHp = 100; 
 	[Export] public CombatantStats Data;

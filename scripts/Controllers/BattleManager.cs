@@ -26,6 +26,8 @@ public partial class BattleManager : Node {
 
 		Queue = new TurnQueue(combatants);
 	}
+
+	
 	
 	public async void StartBattle() {
 		if (_battleRunning || _battleEnded)
@@ -46,7 +48,7 @@ public partial class BattleManager : Node {
 
 		MakeEnemyDecisions();
 		foreach (var character in Queue.CurrentTurnOrder.ToList()) {
-
+			RemoveDead();
 			if (FinishBattleIfOver()){
 				return;
 			}
@@ -59,8 +61,8 @@ public partial class BattleManager : Node {
 
 			await BasicAttackAsync(character, targets);
 
+			RemoveDead();
 			if (FinishBattleIfOver())
-				
 				return;
 		}
 
@@ -112,6 +114,13 @@ public partial class BattleManager : Node {
 		Queue = new TurnQueue(Team.Concat(Enemies).Where(c => !c.Dead).ToList());
 	}
 
+	public void RemoveDead() {
+		foreach (var dead in Enemies.Where(e => e.Dead).ToList()) {
+			Enemies.Remove(dead);
+			dead.QueueFree();
+		}
+	}
+
 	private bool BattleOver() {
 	   return Team.All(c => c.Dead) || Enemies.All(c => c.Dead);
 	}
@@ -138,6 +147,19 @@ public partial class BattleManager : Node {
 
 			await target.PlayOneShotAsync("Hit");
 		}
+	}
+	public void RegisterEnemies(IEnumerable<Combatant> newEnemies)
+	{
+		foreach (Combatant enemy in newEnemies)
+		{
+			if (enemy == null || Enemies.Contains(enemy))
+				continue;
+
+			Enemies.Add(enemy);
+			enemy.SetAI(new AutoBattler(Team));
+		}
+
+		_battleEnded = false;
 	}
 
 	public List<Combatant> GetTeam() {

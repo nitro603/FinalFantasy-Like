@@ -55,7 +55,6 @@ public partial class GameController : Node {
 			}
 
 			CurrentTeamMember.Decision = new BattleAction(CurrentAction);
-			
 
 			EmitSignal(SignalName.DecisionByPlayer, CurrentPos, action);
 			if (!targeting) {
@@ -105,6 +104,18 @@ public partial class GameController : Node {
 			return;
 		}
 
+		StartThinking();
+	}
+	
+	public void PrepareEncounter()
+	{
+		GetLivingMembers();
+
+		if (LivingTeam.Count == 0)
+			return;
+
+		CurrentPos = 0;
+		Menu.Open();
 		StartThinking();
 	}
 
