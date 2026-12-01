@@ -4,6 +4,72 @@
 [ext_resource type="Script" uid="uid://cx1v844acpimr" path="res://scripts/Combat/Combatant.cs" id="2_kmylu"]
 [ext_resource type="Script" uid="uid://cx8rhsjkmlkev" path="res://scripts/UI/UnitStatusPanel.cs" id="3_u5dt3"]
 [ext_resource type="StyleBox" uid="uid://dmoyidv6i5x2h" path="res://new_style_box_flat.tres" id="4_3mrcl"]
+[ext_resource type="Texture2D" uid="uid://chhn8um2mf3c8" path="res://art/white_circle.png" id="4_peooh"]
+[ext_resource type="Animation" uid="uid://csuybvhc5vt04" path="res://art/Animations/Enemies/Attack.res" id="6_0nf0c"]
+[ext_resource type="Animation" uid="uid://vymbo0jc3ohq" path="res://art/Animations/Enemies/Hit.res" id="7_spqlp"]
+[ext_resource type="Animation" uid="uid://bjtoxeiw8m2kc" path="res://art/Animations/Enemies/Idle.res" id="8_lcsoc"]
+
+[sub_resource type="Animation" id="Animation_ne8t2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/Control/Character/Texture:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mxcwq"]
+_data = {
+&"Attack": ExtResource("6_0nf0c"),
+&"Hit": ExtResource("7_spqlp"),
+&"Idle": ExtResource("8_lcsoc"),
+&"RESET": SubResource("Animation_ne8t2")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_peooh"]
+animation = &"Attack"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0nf0c"]
+animation = &"Hit"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_spqlp"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lcsoc"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ne8t2"]
+advance_mode = 2
+advance_condition = &"Attack"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mxcwq"]
+advance_mode = 2
+advance_condition = &"Reset"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6it7j"]
+advance_mode = 2
+advance_condition = &"Hit"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2wv03"]
+advance_mode = 2
+advance_condition = &"Reset"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_qjdaw"]
+states/Attack/node = SubResource("AnimationNodeAnimation_peooh")
+states/Attack/position = Vector2(391, 277)
+states/End/position = Vector2(792, 119)
+states/Hit/node = SubResource("AnimationNodeAnimation_0nf0c")
+states/Hit/position = Vector2(391, 99)
+states/Idle/node = SubResource("AnimationNodeAnimation_spqlp")
+states/Idle/position = Vector2(233, 200)
+states/Start/position = Vector2(178, 119)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_lcsoc"), "Idle", "Attack", SubResource("AnimationNodeStateMachineTransition_ne8t2"), "Attack", "Idle", SubResource("AnimationNodeStateMachineTransition_mxcwq"), "Idle", "Hit", SubResource("AnimationNodeStateMachineTransition_6it7j"), "Hit", "Idle", SubResource("AnimationNodeStateMachineTransition_2wv03")]
 
 [node name="PanelContainer" type="PanelContainer" unique_id=571243705 node_paths=PackedStringArray("Panel")]
 custom_minimum_size = Vector2(36, 42)
@@ -43,7 +109,7 @@ size_flags_vertical = 0
 position = Vector2(18, 26)
 
 [node name="Texture" type="Sprite2D" parent="VBoxContainer/Control/Character" unique_id=543058265]
-flip_h = true
+texture = ExtResource("4_peooh")
 
 [node name="ProgressBar" type="ProgressBar" parent="VBoxContainer" unique_id=899103824]
 visible = false
@@ -57,3 +123,13 @@ show_percentage = false
 visible = false
 layout_mode = 2
 flat = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1774932479]
+libraries/ = SubResource("AnimationLibrary_mxcwq")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=317566448]
+tree_root = SubResource("AnimationNodeStateMachine_qjdaw")
+anim_player = NodePath("../AnimationPlayer")
+parameters/conditions/Attack = false
+parameters/conditions/Hit = false
+parameters/conditions/Reset = false

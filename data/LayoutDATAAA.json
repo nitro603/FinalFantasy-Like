@@ -1,0 +1,49 @@
+{
+  "sections": [
+	{
+	  "section": 1,
+	  "enemies": [
+		{ "id": "Monke", "slot": 2 },
+		{ "id": "Monke", "slot": 5 }
+	  ]
+	},
+	{
+	  "section": 2,
+	  "enemies": [
+		{ "id": "Monke", "slot": 1 },
+		{ "id": "MonkeButBigger", "slot": 6 }
+	  ]
+	},
+	{
+	  "section": 3,
+	  "enemies": [
+		{ "id": "Monke", "slot": 0 },
+		{ "id": "Monke", "slot": 3 },
+		{ "id": "Monke", "slot": 7 }
+	  ]
+	},
+	{
+	  "section": 4,
+	  "enemies": [
+		{ "id": "MonkeButBigger", "slot": 2 },
+		{ "id": "MonkeButBigger", "slot": 5 },
+		{ "id": "Monke", "slot": 7 }
+	  ]
+	},
+	{
+	  "section": 5,
+	  "enemies": [
+		{ "id": "Monke", "slot": 0 },
+		{ "id": "MonkeButBigger", "slot": 2 },
+		{ "id": "Monke", "slot": 4 },
+		{ "id": "MonkeButBigger", "slot": 6 }
+	  ]
+	},
+	{
+	  "section": 6,
+	  "enemies": [
+		{ "id": "Thief", "slot": 4 }
+	  ]
+	}
+  ]
+}

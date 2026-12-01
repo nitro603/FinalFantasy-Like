@@ -13,7 +13,8 @@ enum CombatAction {
 public partial class CommandMenu : Control
 {
 	[Signal] public delegate void ActionChosenEventHandler(int action);
-	
+
+	[Export] public NinePatchRect Container;
 	[Export] public Button AttackButton;  
 	[Export] public Button AbilityButton; 
 	[Export] public Button DefendButton; 
@@ -35,11 +36,21 @@ public partial class CommandMenu : Control
 		//Debug.Print("hello");
 		//Lock();
 	}
-	
+
+	public void Close() {
+		Container.Hide();
+		ConfirmButton.Hide();
+		BackButton.Hide();
+		AttackButton.Hide();  
+		AbilityButton.Hide(); 
+		DefendButton.Hide(); 
+		NurtureButton.Hide();
+	}
 	
 	public void Open() {
 		ConfirmButton.Hide();
 		BackButton.Hide();
+		Container.Show();
 		AttackButton.Show();  
 		AbilityButton.Show(); 
 		DefendButton.Show(); 

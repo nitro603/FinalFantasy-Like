@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cbkapiqvuy4wv"]
+
+[ext_resource type="Script" uid="uid://c4v8erua8dq6" path="res://scripts/Combat/ThiefActor.cs" id="1_1j8jf"]
+[ext_resource type="Texture2D" uid="uid://p1q088d7bjrq" path="res://art/character_sprites/Enemies/Screenshot 2026-11-30 124848.png" id="2_da3bf"]
+
+[node name="ThiefActor" type="Node2D" unique_id=826915390]
+script = ExtResource("1_1j8jf")
+
+[node name="Control" type="Control" parent="." unique_id=2130035254]
+clip_contents = true
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Control" unique_id=723651536]
+position = Vector2(18, 18)
+scale = Vector2(0.08470589, 0.07500001)
+texture = ExtResource("2_da3bf")
